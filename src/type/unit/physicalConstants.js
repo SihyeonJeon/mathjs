@@ -79,7 +79,7 @@ function unitFactory (name, valueStr, unitStr) {
     // Therefore we dont use Unit.parse()
     const value = config.number === 'BigNumber'
       ? new BigNumber(valueStr)
-      : parseFloat(valueStr)
+      : Number.parseFloat(valueStr)
 
     const unit = new Unit(value, unitStr)
     unit.fixPrefix = true
