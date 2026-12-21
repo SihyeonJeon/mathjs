@@ -125,7 +125,7 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
       const minDelta = options.minDelta ? options.minDelta : 0.2
       const maxDelta = options.maxDelta ? options.maxDelta : 5
       const maxIter = options.maxIter ? options.maxIter : 10_000 // stop inifite evaluation if something goes wrong
-      const hasBigNumbers = [t0, tf, ...y0, maxStep, minStep].some(isBigNumber)
+      const hasBigNumbers = [t0, tf, ...y0, maxStep, minStep].some(x => isBigNumber(x))
       const [a, c, b, bp] = hasBigNumbers
         ? [
             bignumber(butcherTableau.a),
