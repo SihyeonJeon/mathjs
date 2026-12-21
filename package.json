@@ -90,7 +90,7 @@
     "tinybench": "6.0.0",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
-    "webpack": "5.105.0",
+    "webpack": "^5.114.1",
     "zeros": "1.0.0"
   },
   "type": "module",
