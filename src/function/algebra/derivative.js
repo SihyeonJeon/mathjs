@@ -77,7 +77,8 @@ export const createDerivative = /* #__PURE__ */ factory(name, dependencies, ({
    *                         be simplified.
    * @return {ConstantNode | SymbolNode | ParenthesisNode | FunctionNode | OperatorNode}    The derivative of `expr`
    */
-  function plainDerivative (expr, variable, options = { simplify: true }) {
+  function plainDerivative (expr, variable, options) {
+    options = options || { simplify: true }
     const cache = new Map()
     const variableName = variable.name
     function isConstCached (node) {
