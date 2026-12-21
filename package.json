@@ -83,7 +83,7 @@
     "ndarray-ops": "1.2.2",
     "ndarray-pack": "1.2.1",
     "numericjs": "1.2.6",
-    "prettier": "3.10.1",
+    "prettier": "^3.10.3",
     "process": "0.11.10",
     "sinon": "21.0.1",
     "sylvester": "0.0.21",
