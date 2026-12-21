@@ -87,9 +87,9 @@ const _importFromStream = function (stream) {
           matches = line.match(coordinateHeaderRegex)
           if (matches !== null) {
             // read structure
-            mm.rows = parseInt(matches[1])
-            mm.columns = parseInt(matches[2])
-            mm.entries = parseInt(matches[3])
+            mm.rows = Number.parseInt(matches[1])
+            mm.columns = Number.parseInt(matches[2])
+            mm.entries = Number.parseInt(matches[3])
             // initialize data
             mm.data = new FibonacciHeap()
           }
@@ -98,8 +98,8 @@ const _importFromStream = function (stream) {
           matches = line.match(arrayHeaderRegex)
           if (matches !== null) {
             // read structure
-            mm.rows = parseInt(matches[1])
-            mm.columns = parseInt(matches[2])
+            mm.rows = Number.parseInt(matches[1])
+            mm.columns = Number.parseInt(matches[2])
             // initialize data
             mm.data = []
           }
@@ -130,8 +130,8 @@ const _importFromStream = function (stream) {
             matches = line.match(rx)
             if (matches !== null) {
               // row, columns, value
-              const r = parseInt(matches[1]) - 1
-              const c = parseInt(matches[2]) - 1
+              const r = Number.parseInt(matches[1]) - 1
+              const c = Number.parseInt(matches[2]) - 1
               const v = readValue(matches.length === 4 ? matches[3] : null)
               // insert entry
               mm.data.insert(c, { i: r, j: c, v: v })
