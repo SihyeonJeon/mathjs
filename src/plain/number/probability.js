@@ -8,7 +8,7 @@ export function gammaNumber (n) {
 
   if (isInteger(n)) {
     if (n <= 0) {
-      return Number.isFinite(n) ? Infinity : NaN
+      return Number.isFinite(n) ? Infinity : Number.NaN
     }
 
     if (n > 171) {
@@ -89,7 +89,7 @@ export const lgammaSeries = [
 ]
 
 export function lgammaNumber (n) {
-  if (n < 0) return NaN
+  if (n < 0) return Number.NaN
   if (n === 0) return Infinity
   if (!Number.isFinite(n)) return n
 
