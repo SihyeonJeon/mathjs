@@ -254,7 +254,7 @@ function decCoefficientToBinaryString (x) {
       arr[arrL] *= 10
     }
 
-    arr[0] += parseInt(str.charAt(i++)) // convert to int
+    arr[0] += Number.parseInt(str.charAt(i++)) // convert to int
     for (let j = 0; j < arr.length; ++j) {
       if (arr[j] > 1) {
         if (arr[j + 1] === null || arr[j + 1] === undefined) {
