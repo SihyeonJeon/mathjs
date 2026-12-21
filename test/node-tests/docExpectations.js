@@ -117,7 +117,7 @@ function extractValue (math, spec, proseIsNoValue) {
 // comment without the size.
 export function sizeFromComment (comment) {
   let size
-  const match = comment.match(/size (\[[\d, ]*\])/)
+  const match = comment.match(/size (\[([0-9]+,? ?)*\])/)
   if (match) {
     size = JSON.parse(match[1])
     comment = comment.replace(match[0], '') // like "Matrix, , [0, 0, 0]"
