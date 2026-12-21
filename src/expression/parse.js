@@ -1564,7 +1564,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           // escaped unicode character
           const unicode = state.expression.slice(state.index + 1, state.index + 5)
           if (/^[0-9A-Fa-f]{4}$/.test(unicode)) { // test whether the string holds four hexadecimal values
-            str += String.fromCharCode(parseInt(unicode, 16))
+            str += String.fromCharCode(Number.parseInt(unicode, 16))
             state.index += 5
           } else {
             throw createSyntaxError(state, `Invalid unicode character \\u${unicode}`)
