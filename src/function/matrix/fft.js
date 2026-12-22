@@ -67,7 +67,7 @@ export const createFft = /* #__PURE__ */ factory(name, dependencies, ({
    */
   function _ndFft (arr) {
     const size = arraySize(arr)
-    if (size.length === 1) return _fft(arr, size[0])
+    if (size.length === 1) return _fft(arr)
     // ndFft along dimension 1,...,N-1 then 1dFft along dimension 0
     return _1dFft(arr.map(slice => _ndFft(slice, size.slice(1))), 0)
   }
