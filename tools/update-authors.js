@@ -134,7 +134,7 @@ let currentCommit
 // to indicate multiple authors per commit, with the latter standardized
 // by GitHub now.
 const authorRe =
-  /(^Author:|^\s*Co-authored-by:)\s+(?<author>[^<]+)\s+(?<email><[^>]+>)/i
+  /^(?:Author:|\s*Co-authored-by:)\s+(?<author>.*?)\s+(?<email><[^>]+>)/i
 
 // Commit line regex. Example: "commit 123456"
 const commitRe = /^commit (?<commit>.+)$/i
