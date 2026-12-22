@@ -41,7 +41,7 @@ export function factory (name, dependencies, create, meta) {
 
   assertAndCreate.isFactory = true
   assertAndCreate.fn = name
-  assertAndCreate.dependencies = dependencies.slice().sort()
+  assertAndCreate.dependencies = dependencies.slice().sort((a, b) => a.localeCompare(b))
   if (meta) {
     assertAndCreate.meta = meta
   }
