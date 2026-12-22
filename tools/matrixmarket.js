@@ -7,7 +7,7 @@ const { Spa, DenseMatrix, SparseMatrix, FibonacciHeap } = create(all)
 const _importFromStream = function (stream) {
   return new Promise(function (resolve, reject) {
     // header regex
-    const headerRegex = /%%MatrixMarket ([a-zA-Z]+) ([a-zA-Z]+) ([a-zA-Z]+) ([a-zA-Z]+)/
+    const headerRegex = /%%MatrixMarket (matrix) (coordinate|array) (real|pattern) (general|symmetric)/
     const coordinateHeaderRegex = /(\d+) (\d+) (\d+)/
     const coordinateDataRegex = /(\d+) (\d+) (.*)/
     const coordinatePatternRegex = /(\d+) (\d+)/
