@@ -43,7 +43,9 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
     },
 
     // sum([a, b, c, d, ...], dim)
-    'Array, number | BigNumber': _ncumSumDim,
+    'Array, number | BigNumber': function (array, dim) {
+      return _ncumSumDim(array, dim)
+    },
     'Matrix, number | BigNumber': function (matrix, dim) {
       return matrix.create(_ncumSumDim(matrix.valueOf(), dim), matrix.datatype())
     },
