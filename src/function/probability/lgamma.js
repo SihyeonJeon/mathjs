@@ -73,7 +73,7 @@ export const createLgamma = /* #__PURE__ */ factory(name, dependencies, ({ Compl
     const REFLECTION = 0.1
 
     if (n.isNaN()) {
-      return new Complex(NaN, NaN)
+      return new Complex(Number.NaN, Number.NaN)
     } else if (n.im === 0) {
       return new Complex(lgammaNumber(n.re), 0)
     } else if (n.re >= SMALL_RE || Math.abs(n.im) >= SMALL_IM) {
