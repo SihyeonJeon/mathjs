@@ -72,7 +72,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
               throw new TypeError('Template: ' + match[1] + ' has to be a Node, String or array of Nodes')
           }
         } else { // with square brackets
-          if (isNode(property[match[2]] && property[match[2]])) {
+          if (isNode(property[match[2]])) {
             latex += property[match[2]].toTex(options)
           } else {
             throw new TypeError('Template: ' + match[1] + '[' + match[2] + '] is not a Node.')
