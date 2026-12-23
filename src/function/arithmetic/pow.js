@@ -137,7 +137,7 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
     if (config.predictable &&
         ((x < -1 && y === Infinity) ||
          (x > -1 && x < 0 && y === -Infinity))) {
-      return NaN
+      return Number.NaN
     }
 
     if (isInteger(y) || x >= 0 || config.predictable) {
