@@ -4,6 +4,11 @@ importScripts('../../../lib/browser/math.js')
 const parser = self.math.parser()
 
 self.addEventListener('message', function (event) {
+  // Verify the origin of the message to prevent security issues
+  if (event.origin !== self.location.origin) {
+    return;
+  }
+  
   const request = JSON.parse(event.data)
   let result = null
   let err = null
