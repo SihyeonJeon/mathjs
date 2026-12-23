@@ -357,7 +357,7 @@ export function normalizeFormatOptions (options) {
  */
 export function splitNumber (value) {
   // parse the input value
-  const match = String(value).toLowerCase().match(/^(-?)(\d+\.?\d*)(e([+-]?\d+))?$/)
+  const match = String(value).toLowerCase().match(/^(-?)(\d*\.?\d+)(e([+-]?\d+))?$/)
   if (!match) {
     throw new SyntaxError('Invalid number ' + value)
   }
