@@ -221,7 +221,7 @@ export const createRange = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     })
 
     const invalid = nums.some(function (num) {
-      return isNaN(num)
+      return Number.isNaN(num)
     })
     if (invalid) {
       return null
