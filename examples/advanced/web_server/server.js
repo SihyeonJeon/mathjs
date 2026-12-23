@@ -30,6 +30,10 @@ try {
 }
 
 const app = express()
+
+// Disable X-Powered-By header to prevent version disclosure
+app.disable('x-powered-by')
+
 const pool = workerpool.pool(path.join(__dirname, '/math_worker.js'))
 
 const TIMEOUT = 10000 // milliseconds
