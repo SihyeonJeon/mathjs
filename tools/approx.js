@@ -27,7 +27,7 @@ export function approxEqual (a, b, epsilon) {
   if (isNumber(a) && isNumber(b)) {
     if (a === b) {
       // great, we're done :)
-    } else if (isNaN(a)) {
+    } else if (Number.isNaN(a)) {
       assert.strictEqual(a.toString(), b.toString())
     } else if (a === 0) {
       assert.ok(Math.abs(b) < epsilon, (a + ' ~= ' + b))
