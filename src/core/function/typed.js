@@ -284,7 +284,7 @@ export const createTyped = /* #__PURE__ */ factory('typed', dependencies, functi
       to: 'number',
       convert: function (x) {
         const n = Number(x)
-        if (isNaN(n)) {
+        if (Number.isNaN(n)) {
           throw new Error('Cannot convert "' + x + '" to a number')
         }
         return n
