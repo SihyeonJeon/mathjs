@@ -24,8 +24,8 @@ export const createNaN = /* #__PURE__ */ recreateFactory(
   'NaN',
   ['config', '?BigNumber'],
   ({ config, BigNumber }) => (config.number === 'BigNumber')
-    ? new BigNumber(NaN)
-    : NaN
+    ? new BigNumber(Number.NaN)
+    : Number.NaN
 )
 
 export const createPi = /* #__PURE__ */ recreateFactory(
