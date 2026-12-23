@@ -188,7 +188,7 @@ export function nthRootNumber (a, root = 2) {
   if (a === 0) {
     return inv ? Infinity : 0
   }
-  if (!isFinite(a)) {
+  if (!Number.isFinite(a)) {
     return inv ? 0 : a
   }
 
@@ -313,7 +313,7 @@ export function roundNumber (value, decimals = 0) {
   if (!isInteger(decimals) || decimals < 0 || decimals > 15) {
     throw new Error('Number of decimals in function round must be an integer from 0 to 15 inclusive')
   }
-  return parseFloat(toFixed(value, decimals))
+  return Number.parseFloat(toFixed(value, decimals))
 }
 
 /**
