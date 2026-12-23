@@ -104,7 +104,7 @@ function completer (text) {
   const { math } = getMath()
   let matches = []
   let keyword
-  const m = /[a-zA-Z_0-9]+$/.exec(text)
+  const m = /[a-zA-Z0-9_]+$/.exec(text)
   if (m) {
     keyword = m[0]
 
