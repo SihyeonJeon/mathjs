@@ -26,7 +26,7 @@ export function bitAndBigNumber (x, y) {
 
   const BigNumber = x.constructor
   if (x.isNaN() || y.isNaN()) {
-    return new BigNumber(NaN)
+    return new BigNumber(Number.NaN)
   }
 
   if (x.isZero() || y.eq(-1) || x.eq(y)) {
@@ -114,7 +114,7 @@ export function bitOrBigNumber (x, y) {
 
   const BigNumber = x.constructor
   if (x.isNaN() || y.isNaN()) {
-    return new BigNumber(NaN)
+    return new BigNumber(Number.NaN)
   }
 
   const negOne = new BigNumber(-1)
@@ -296,7 +296,7 @@ export function bitXor (x, y) {
 
   const BigNumber = x.constructor
   if (x.isNaN() || y.isNaN()) {
-    return new BigNumber(NaN)
+    return new BigNumber(Number.NaN)
   }
   if (x.isZero()) {
     return y
@@ -353,13 +353,13 @@ export function leftShiftBigNumber (x, y) {
 
   const BigNumber = x.constructor
   if (x.isNaN() || y.isNaN() || (y.isNegative() && !y.isZero())) {
-    return new BigNumber(NaN)
+    return new BigNumber(Number.NaN)
   }
   if (x.isZero() || y.isZero()) {
     return x
   }
   if (!x.isFinite() && !y.isFinite()) {
-    return new BigNumber(NaN)
+    return new BigNumber(Number.NaN)
   }
 
   // Math.pow(2, y) is fully precise for y < 55, and fast
@@ -395,7 +395,7 @@ export function rightArithShiftBigNumber (x, y) {
 
   const BigNumber = x.constructor
   if (x.isNaN() || y.isNaN() || (y.isNegative() && !y.isZero())) {
-    return new BigNumber(NaN)
+    return new BigNumber(Number.NaN)
   }
   if (x.isZero() || y.isZero()) {
     return x
@@ -405,7 +405,7 @@ export function rightArithShiftBigNumber (x, y) {
       return new BigNumber(-1)
     }
     if (!x.isFinite()) {
-      return new BigNumber(NaN)
+      return new BigNumber(Number.NaN)
     }
     return new BigNumber(0)
   }
