@@ -39,7 +39,7 @@ export const createHasNumericValue = /* #__PURE__ */ factory(name, dependencies,
   return typed(name, {
     boolean: () => true,
     string: function (x) {
-      return x.trim().length > 0 && !isNaN(Number(x))
+      return x.trim().length > 0 && !Number.isNaN(Number(x))
     },
     any: function (x) {
       return isNumeric(x)
