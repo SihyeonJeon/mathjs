@@ -168,7 +168,7 @@ export const createNorm = /* #__PURE__ */ factory(
       if (p === 'fro') {
         return _norm(x, 2)
       }
-      if (typeof p === 'number' && !isNaN(p)) {
+      if (typeof p === 'number' && !Number.isNaN(p)) {
         // check p != 0
         if (!isZero(p)) {
           // norm(x, p) = sum(abs(xi) ^ p) ^ 1/p
