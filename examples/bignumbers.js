@@ -18,12 +18,12 @@ print(math.divide(0.3, 0.2)) // number, 1.4999999999999998
 console.log()
 
 console.log('no round-off errors with BigNumbers')
-print(math.add(math.bignumber(0.1), math.bignumber(0.2))) // BigNumber, 0.3
-print(math.divide(math.bignumber(0.3), math.bignumber(0.2))) // BigNumber, 1.5
+print(math.add(math.bignumber('0.1'), math.bignumber('0.2'))) // BigNumber, 0.3
+print(math.divide(math.bignumber('0.3'), math.bignumber('0.2'))) // BigNumber, 1.5
 console.log()
 
 console.log('create BigNumbers from strings when exceeding the range of a number')
-print(math.bignumber(1.2e+500)) // BigNumber, Infinity      WRONG
+print(math.bignumber('1.2e+500')) // BigNumber, 1.2e+500
 print(math.bignumber('1.2e+500')) // BigNumber, 1.2e+500
 console.log()
 
