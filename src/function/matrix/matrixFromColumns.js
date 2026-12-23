@@ -52,7 +52,7 @@ export const createMatrixFromColumns = /* #__PURE__ */ factory(name, dependencie
       const colLength = checkVectorTypeAndReturnLength(col)
 
       if (colLength !== N) {
-        throw new TypeError('The vectors had different length: ' + (N | 0) + ' ≠ ' + (colLength | 0))
+        throw new TypeError('The vectors had different length: ' + Math.trunc(N) + ' ≠ ' + Math.trunc(colLength))
       }
 
       const f = flatten(col)
