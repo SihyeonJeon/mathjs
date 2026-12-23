@@ -364,7 +364,7 @@ export function splitNumber (value) {
 
   const sign = match[1]
   const digits = match[2]
-  let exponent = parseFloat(match[4] || '0')
+  let exponent = Number.parseFloat(match[4] || '0')
 
   const dot = digits.indexOf('.')
   exponent += (dot !== -1) ? (dot - 1) : (digits.length - 1)
