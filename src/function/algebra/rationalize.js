@@ -246,7 +246,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
       } else if (tp === 'OperatorNode') {
         if (node.op === '^') {
           // TODO: handle negative exponents like in '1/x^(-2)'
-          if (node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))) {
+          if (node.args[1].type !== 'ConstantNode' || !isInteger(Number.parseFloat(node.args[1].value))) {
             throw new Error('There is a non-integer exponent')
           } else {
             recPoly(node.args[0])
@@ -396,7 +396,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         if ((node.args[0].type === 'ParenthesisNode' ||
             node.args[0].type === 'OperatorNode') &&
             (node.args[1].type === 'ConstantNode')) { // Second operator: Constant
-          val = parseFloat(node.args[1].value)
+          val = Number.parseFloat(node.args[1].value)
           does = (val >= 2 && isInteger(val))
         }
       }
@@ -589,7 +589,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           maxExpo = Math.max(1, maxExpo)
         }
       } else if (tp === 'ConstantNode') {
-        const valor = parseFloat(node.value)
+        const valor = Number.parseFloat(node.value)
         if (noPai === null) {
           coefficients[0] = valor
           return
