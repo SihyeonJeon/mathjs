@@ -295,7 +295,7 @@ const whitelist = groups.reduce(function (whitelist, group) {
   return Object.assign(whitelist, group)
 }, {})
 
-const keys = Object.keys(whitelist).sort()
+const keys = Object.keys(whitelist).sort((a, b) => a.localeCompare(b))
 const orderedWhitelist = keys.reduce(function (whitelist, key) {
   whitelist[key] = true
   return whitelist
