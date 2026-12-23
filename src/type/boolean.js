@@ -70,7 +70,7 @@ export const createBoolean = /* #__PURE__ */ factory(name, dependencies, ({ type
 
       // test whether value is a valid number
       const num = Number(x)
-      if (x !== '' && !isNaN(num)) {
+      if (x !== '' && !Number.isNaN(num)) {
         return !!num
       }
 
