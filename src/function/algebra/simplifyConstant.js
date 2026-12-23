@@ -175,7 +175,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
         }
         return fraction(s)
       } else {
-        const n = parseFloat(s)
+        const n = Number.parseFloat(s)
         return _exactFraction(n, options)
       }
     },
@@ -362,7 +362,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
           case 'bigint': return _toNumber(node.value, options)
           case 'string': return node.value
           default:
-            if (!isNaN(node.value)) return _toNumber(node.value, options)
+            if (!Number.isNaN(Number(node.value))) return _toNumber(node.value, options)
         }
         return node
       case 'FunctionNode':
