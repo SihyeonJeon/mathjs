@@ -85,7 +85,7 @@
     "numericjs": "1.2.6",
     "prettier": "3.10.1",
     "process": "0.11.10",
-    "sinon": "21.0.1",
+    "sinon": "^22.1.0",
     "sylvester": "0.0.21",
     "tinybench": "6.0.0",
     "ts-node": "10.9.2",
