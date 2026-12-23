@@ -396,7 +396,7 @@ export function splitNumber (value) {
  * @param {number} [precision]        Optional number of significant figures to return.
  */
 export function toEngineering (value, precision) {
-  if (isNaN(value) || !Number.isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     return String(value)
   }
 
@@ -451,7 +451,7 @@ export function toEngineering (value, precision) {
  *                                        decimal point. null by default.
  */
 export function toFixed (value, precision) {
-  if (isNaN(value) || !Number.isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     return String(value)
   }
 
@@ -490,7 +490,7 @@ export function toFixed (value, precision) {
  *                              is used.
  */
 export function toExponential (value, precision) {
-  if (isNaN(value) || !Number.isFinite(Number(value))) {
+  if (Number.isNaN(value) || !Number.isFinite(Number(value))) {
     return String(value)
   }
 
@@ -522,7 +522,7 @@ export function toExponential (value, precision) {
  * @return {string}
  */
 export function toPrecision (value, precision, options) {
-  if (isNaN(value) || !Number.isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     return String(value)
   }
 
@@ -666,7 +666,7 @@ export function nearlyEqual (a, b, relTol = 1e-8, absTol = 0) {
   }
 
   // NaN
-  if (isNaN(a) || isNaN(b)) {
+  if (Number.isNaN(a) || Number.isNaN(b)) {
     return false
   }
 
