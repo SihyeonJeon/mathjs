@@ -46,7 +46,7 @@ export const createMatrixFromRows = /* #__PURE__ */ factory(name, dependencies, 
       const rowLength = checkVectorTypeAndReturnLength(row)
 
       if (rowLength !== N) {
-        throw new TypeError('The vectors had different length: ' + (N | 0) + ' ≠ ' + (rowLength | 0))
+        throw new TypeError('The vectors had different length: ' + Math.trunc(N) + ' ≠ ' + Math.trunc(rowLength))
       }
 
       result.push(flatten(row))
