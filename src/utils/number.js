@@ -265,7 +265,7 @@ export function format (value, options) {
     return 'Infinity'
   } else if (value === -Infinity) {
     return '-Infinity'
-  } else if (isNaN(value)) {
+  } else if (Number.isNaN(Number(value))) {
     return 'NaN'
   }
 
@@ -364,7 +364,7 @@ export function splitNumber (value) {
 
   const sign = match[1]
   const digits = match[2]
-  let exponent = parseFloat(match[4] || '0')
+  let exponent = Number.parseFloat(match[4] || '0')
 
   const dot = digits.indexOf('.')
   exponent += (dot !== -1) ? (dot - 1) : (digits.length - 1)
@@ -379,7 +379,7 @@ export function splitNumber (value) {
     .replace(/0*$/, '') // remove trailing zeros
     .split('')
     .map(function (d) {
-      return parseInt(d)
+      return Number.parseInt(d)
     })
 
   if (coefficients.length === 0) {
@@ -396,7 +396,7 @@ export function splitNumber (value) {
  * @param {number} [precision]        Optional number of significant figures to return.
  */
 export function toEngineering (value, precision) {
-  if (isNaN(value) || !Number.isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     return String(value)
   }
 
@@ -451,7 +451,7 @@ export function toEngineering (value, precision) {
  *                                        decimal point. null by default.
  */
 export function toFixed (value, precision) {
-  if (isNaN(value) || !Number.isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     return String(value)
   }
 
@@ -490,7 +490,7 @@ export function toFixed (value, precision) {
  *                              is used.
  */
 export function toExponential (value, precision) {
-  if (isNaN(value) || !Number.isFinite(Number(value))) {
+  if (Number.isNaN(value) || !Number.isFinite(Number(value))) {
     return String(value)
   }
 
@@ -522,7 +522,7 @@ export function toExponential (value, precision) {
  * @return {string}
  */
 export function toPrecision (value, precision, options) {
-  if (isNaN(value) || !Number.isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     return String(value)
   }
 
@@ -666,7 +666,7 @@ export function nearlyEqual (a, b, relTol = 1e-8, absTol = 0) {
   }
 
   // NaN
-  if (isNaN(a) || isNaN(b)) {
+  if (Number.isNaN(Number(a)) || Number.isNaN(Number(b))) {
     return false
   }
 
