@@ -55,10 +55,10 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       return createValue(-0.5)
     }
     if (equal(s, 1)) {
-      return createValue(NaN)
+      return createValue(Number.NaN)
     }
     if (!isBounded(s)) {
-      return isNegative(s) ? createValue(NaN) : createValue(1)
+      return isNegative(s) ? createValue(Number.NaN) : createValue(1)
     }
 
     return zeta(s, createValue, determineDigits, s => s)
@@ -73,13 +73,13 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       return new Complex(-0.5)
     }
     if (s.re === 1) {
-      return new Complex(NaN, NaN)
+      return new Complex(Number.NaN, Number.NaN)
     }
     if (s.re === Infinity && s.im === 0) {
       return new Complex(1)
     }
     if (s.im === Infinity || s.re === -Infinity) {
-      return new Complex(NaN, NaN)
+      return new Complex(Number.NaN, Number.NaN)
     }
 
     return zeta(s, value => value, s => Math.round(1.3 * 15 + 0.9 * Math.abs(s.im)), s => s.re)
